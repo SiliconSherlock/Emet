@@ -1,0 +1,24 @@
+# Runs the tests and rebuilds the site on every push and pull request.
+# It can only read the repository, uses no secrets, and publishes nothing.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the tests
+        run: python3 -m unittest discover -v tests
+      - name: Rebuild the site and check that docs/ is current
+        run: |
+          python3 build.py
+          git add -A --intent-to-add docs
+          git diff --exit-code --stat -- docs

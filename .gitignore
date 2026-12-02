@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.claude/
+/Emet.pdf
+book/emet-book.html
+book/book.css
+book/.chrome-profile/
+/research/

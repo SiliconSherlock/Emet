@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emet review</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Emet review</h1>
+  <p id="progress"></p>
+  <div class="tools">
+    <button id="fetch" type="button">Download missing verse text</button>
+    <button id="build" type="button">Rebuild the website</button>
+  </div>
+</header>
+<p id="message" role="status"></p>
+<main>
+  <nav aria-label="Claims">
+    <div class="filters">
+      <input id="find" type="search" placeholder="Number or words" aria-label="Find a claim">
+      <select id="show" aria-label="Which claims">
+        <option value="todo">Not fully verified</option>
+        <option value="all">All claims</option>
+        <option value="done">Fully verified</option>
+        <option value="retired">Retired</option>
+      </select>
+    </div>
+    <ol id="list"></ol>
+  </nav>
+  <section id="editor" aria-live="polite"><p class="hint">Choose a claim from the list.</p></section>
+</main>
+</body>
+</html>

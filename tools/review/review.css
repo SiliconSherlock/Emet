@@ -1,0 +1,52 @@
+/* The review page (tools/review.py). Not part of the published website. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1a17; background: #f4f2ee; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .6rem 1rem; background: #18345e; color: #fff; }
+header h1 { font-size: 1.15rem; margin: 0; }
+header p { margin: 0; font-size: .9rem; opacity: .9; }
+.tools { margin-left: auto; display: flex; gap: .5rem; }
+button { font: inherit; font-size: .9rem; padding: .4rem .8rem; border: 1px solid #8a8f98; border-radius: 6px; background: #fff; color: #1b1a17; cursor: pointer; }
+button.main { background: #1d4f96; border-color: #1d4f96; color: #fff; font-weight: 600; }
+button.quiet { border-color: transparent; background: none; color: #a12a2a; padding: .2rem .4rem; }
+button:disabled { opacity: .5; cursor: default; }
+#message { margin: 0; padding: .5rem 1rem; font-size: .9rem; white-space: pre-wrap; }
+#message:empty { display: none; }
+#message.ok { background: #e3f2e8; color: #1c5a33; }
+#message.bad { background: #fde8e8; color: #8a1f1f; }
+main { display: grid; grid-template-columns: minmax(16rem, 24rem) 1fr; height: calc(100vh - 3.2rem); }
+nav { display: flex; flex-direction: column; border-right: 1px solid #d8d2c6; background: #fff; min-height: 0; }
+.filters { display: flex; gap: .4rem; padding: .5rem; border-bottom: 1px solid #d8d2c6; }
+input, select, textarea { font: inherit; font-size: .92rem; padding: .35rem .5rem; border: 1px solid #b9b2a4; border-radius: 6px; background: #fff; color: inherit; max-width: 100%; }
+.filters input { flex: 1; min-width: 0; }
+#list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+#list button { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .4rem; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #ece7dd; border-radius: 0; padding: .45rem .6rem; font-size: .85rem; line-height: 1.35; }
+#list button[aria-current] { background: #e5edf9; }
+#list .id { font-weight: 700; color: #1d4f96; }
+#list .count { font-variant-numeric: tabular-nums; color: #6b655b; }
+#list .count.done { color: #1c5a33; font-weight: 700; }
+#editor { overflow-y: auto; padding: 1rem 1.25rem 4rem; }
+#editor h2 { margin: 0 0 .5rem; font-size: 1.3rem; color: #1d4f96; }
+#editor h3 { margin: 1.4rem 0 .4rem; font-size: 1rem; }
+.hint { color: #6b655b; font-size: .88rem; margin: .2rem 0; }
+label { display: block; font-size: .82rem; font-weight: 600; color: #4d483f; margin-top: .5rem; }
+label.inline { display: inline-flex; align-items: center; gap: .35rem; margin: 0 .9rem 0 0; font-weight: 500; font-size: .9rem; }
+textarea { width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.row label { margin-top: 0; }
+.card { background: #fff; border: 1px solid #d8d2c6; border-left: 5px solid #8f846f; border-radius: 8px; padding: .6rem .8rem; margin: .6rem 0; }
+.card.cited { border-left-color: #1d4f96; }
+.card.reply { border-left-color: #2e7d4a; }
+.card.verified { background: #f3faf5; }
+.text { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .6rem 0 .2rem; font-size: .95rem; }
+.text .he { direction: rtl; font: 1.25rem/1.8 "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; }
+.text sup { font: 600 .65rem system-ui, sans-serif; color: #6b655b; margin: 0 .25em; }
+.kjv { background: #f1f4f9; border-radius: 6px; padding: .4rem .7rem; margin: .4rem 0; font-size: .92rem; }
+.kjv strong { font-size: .85rem; }
+ul.fixed { list-style: none; margin: .2rem 0; padding: 0; font-size: .9rem; }
+ul.fixed li { display: flex; gap: .5rem; align-items: baseline; padding: .15rem 0; }
+.save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem -1.25rem 0; padding: .7rem 1.25rem; background: #f4f2ee; z-index: 1; border-top: 1px solid #d8d2c6; }
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; height: auto; }
+  nav { max-height: 40vh; }
+  .text { grid-template-columns: 1fr; }
+}

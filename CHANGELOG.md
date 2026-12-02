@@ -1,0 +1,64 @@
+# Changelog
+
+What changed, newest first. Dates are year-month-day.
+
+## 2026-12-02
+
+- The site and book name no person or organization, only the texts. Text sources are named by
+  title alone.
+- Narrowed to arguments found in one set of published evangelical articles.
+  34 retired claims they make were brought back and 32 new claims added (C-241 to C-272), all
+  labelled "Answer being reworked". 55 claims they do not make were retired. 140 claims in use.
+  Lines 2 and 12 withdrawn; Line 10 shortened.
+- A claim marked "Answer being reworked" may have no answering passage yet.
+- Every claim matching a published list of evangelical arguments brought back, labelled "Answer being reworked": 59 claims. New claim C-240 (Ruth 4,
+  the kinsman-redeemer). 129 claims in use.
+- The project narrowed to the 69 claims whose verses answer them clearly on their own;
+  the other 109 still in use were taken off until reworked. 346 passages remain. Lines that
+  kept fewer than two claims are withdrawn.
+- 53 claims taken off the site and book until their passages are reworked: a check of
+  every passage found they did not argue clearly against the claim. 178 claims remain.
+- Those claims removed from the lines; Line 8 is withdrawn.
+- 61 answering passages removed from claims still in use: the same check found they only
+  shared a topic or words with the claim, or could be quoted for it. 797 passages remain.
+
+## 2026-12-01
+
+- The book has an Overview section (claims by topic with their numbers, the two chapter
+  maps, source checks, New Testament books), the rest of the pattern charts, and each
+  claim's topic.
+- Charts: separate maps of the chapters claims cite and the chapters listed in answer;
+  the pattern grid names its columns and is shaded by share of each topic; legends
+  merged into the charts; meters on the headline figures.
+- A review tool, `tools/review.py`: a local page for verifying and correcting the content.
+- Lines: twelve draft lists of claims often raised one after another, on the site
+  (`/lines/`, `/l1` …), on claim pages and in the book.
+- Context added to 24 claims, and nine more source-check labels.
+- A notice about the Name of God on the About page.
+- Eight claims retired: C-097, C-104, C-197, C-202, C-204, C-208, C-215, C-227.
+
+## 2026-11-30
+
+- The book shows each claim's patterns, with a patterns section after the claims.
+- The menu stays in the same place on every page.
+- Technical guide, tests, automatic checks and standard repository files.
+- 48 new claims (C-192 to C-239) and more answers: 239 claims, 1,091 passages.
+- Topics, exact verse search, the Overview page, and the wordings side by side.
+- Patterns page and draft pattern tags.
+- 30 more source-check labels.
+- Everything always shows: no Show/Hide controls.
+- Typing slips in the JPS 1917 text fixed.
+- Back and Forward keep the reader, list and address together.
+- Styled not-found page.
+
+## 2026-11-29
+
+- Notice about the Name of God in the book.
+
+## 2026-11-22
+
+- Claims are labelled as evangelical claims; the data holds only verses.
+
+## 2026-11-14
+
+- First version: the site, the front-page workbench, source checks and the book.
