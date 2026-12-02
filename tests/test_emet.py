@@ -167,8 +167,9 @@ class ReviewTool(unittest.TestCase):
 
 class Rework(unittest.TestCase):
     def test_rework_label(self):
-        doc = build.without_retired(DOC)
-        i = next(k for k, c in enumerate(doc["claims"]) if {"kind": "rework"} in c.get("flags", []))
+        doc = copy.deepcopy(build.without_retired(DOC))
+        i = 0
+        doc["claims"][i].setdefault("flags", []).append({"kind": "rework"})
         page = build.claim_page(i, doc["claims"], TANAKH, KJV, doc["status_note"], doc["lines"])
         self.assertIn("Answer being reworked", page)
         self.assertNotIn("mismatch", build.pattern_kinds({**doc["claims"][i], "flags": [{"kind": "rework"}]}))

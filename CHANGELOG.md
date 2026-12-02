@@ -4,6 +4,8 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- The manna claim (C-064) now has an answer: Deuteronomy 8:1-3, the TaNaKh's own statement of
+  what the manna taught. No claim is marked "Answer being reworked" any more.
 - Third attempt at the last four claims marked "Answer being reworked". C-036, C-088 and
   C-120 now have answers; C-064 (the manna) is still so marked, with no answering passage.
 - Lines rebuilt: 15 lines (L-01 to L-15), ordered by judgement. Line 1 is Isaiah 53; then

@@ -4056,6 +4056,10 @@
         {
           "kind": "leftout",
           "see": "Exodus 16:26-29"
+        },
+        {
+          "kind": "own",
+          "see": "Deuteronomy 8:3"
         }
       ],
       "passages": [
@@ -4093,11 +4097,13 @@
           "role": "context",
           "verified": false,
           "source": null
-        }
-      ],
-      "flags": [
+        },
         {
-          "kind": "rework"
+          "book": "Deuteronomy",
+          "ref": "8:1-3",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
