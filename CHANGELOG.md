@@ -4,6 +4,13 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Audit of how each claim is built. 42 answering passages added to 26 claims (among them the
+  two kings of Isaiah 7, the prophet who gives a sign in Deuteronomy 13, "thou art man, and
+  not God" in Ezekiel 28, repentance in exile in Deuteronomy 4 and Ezekiel 33, and "beside Me
+  there is no saviour"), checked by blind grading; 23 others that were drafted did not pass
+  and were left out. New pattern "Tense of a verb changed" (C-010, C-121, C-126). Two more
+  source checks, "Words differ from the Hebrew": C-016 (Acts 3:23) and C-071 (Hebrews 9:20).
+  There are now 819 passages.
 - The manna claim (C-064) now has an answer: Deuteronomy 8:1-3, the TaNaKh's own statement of
   what the manna taught. No claim is marked "Answer being reworked" any more.
 - Third attempt at the last four claims marked "Answer being reworked". C-036, C-088 and

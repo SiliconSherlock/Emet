@@ -86,6 +86,20 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Isaiah",
+          "ref": "7:1-9",
+          "role": "context",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Kings II",
+          "ref": "16:9",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -143,6 +157,13 @@
         {
           "book": "Kings II",
           "ref": "18:13",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Chronicles I",
+          "ref": "4:4",
           "role": "reply",
           "verified": false,
           "source": null
@@ -210,6 +231,20 @@
           ]
         }
       ],
+      "patterns": [
+        {
+          "kind": "word",
+          "see": "Isaiah 11:1"
+        },
+        {
+          "kind": "shared",
+          "see": "Isaiah 60:21"
+        },
+        {
+          "kind": "own",
+          "see": "Judges 13:5"
+        }
+      ],
       "passages": [
         {
           "book": "Judges",
@@ -252,20 +287,6 @@
           "role": "reply",
           "verified": false,
           "source": null
-        }
-      ],
-      "patterns": [
-        {
-          "kind": "word",
-          "see": "Isaiah 11:1"
-        },
-        {
-          "kind": "shared",
-          "see": "Isaiah 60:21"
-        },
-        {
-          "kind": "own",
-          "see": "Judges 13:5"
         }
       ]
     },
@@ -368,6 +389,20 @@
         {
           "book": "Ezekiel",
           "ref": "18:20",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Micah",
+          "ref": "7:15-17",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Jeremiah",
+          "ref": "30:10",
           "role": "reply",
           "verified": false,
           "source": null
@@ -666,6 +701,10 @@
         {
           "kind": "other",
           "see": "Hosea 11:9"
+        },
+        {
+          "kind": "tense",
+          "see": "Isaiah 9:5"
         }
       ],
       "passages": [
@@ -775,6 +814,13 @@
         {
           "book": "Daniel",
           "ref": "11:31",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Leviticus",
+          "ref": "4:3",
           "role": "reply",
           "verified": false,
           "source": null
@@ -1036,6 +1082,15 @@
         "Acts 3:22-23",
         "Deuteronomy 18:15-19"
       ],
+      "flags": [
+        {
+          "kind": "words-differ",
+          "nt": [
+            "Acts 3:22-23"
+          ],
+          "tanakh": "Deuteronomy 18:15-19"
+        }
+      ],
       "patterns": [
         {
           "kind": "own",
@@ -1076,6 +1131,14 @@
           "book": "Jeremiah",
           "ref": "1:7-9",
           "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "13:2-6",
+          "role": "reply",
+          "kjv": "13:1-5",
           "verified": false,
           "source": null
         }
@@ -1215,6 +1278,13 @@
           "kjv": "4:27",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Chronicles II",
+          "ref": "7:14",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -1347,6 +1417,13 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Genesis",
+          "ref": "4:7",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -1400,6 +1477,27 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Proverbs",
+          "ref": "17:15",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Exodus",
+          "ref": "23:7",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Jeremiah",
+          "ref": "31:29-30",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -1442,6 +1540,13 @@
         {
           "book": "Deuteronomy",
           "ref": "12:30-31",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Jeremiah",
+          "ref": "7:31",
           "role": "reply",
           "verified": false,
           "source": null
@@ -1519,6 +1624,27 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Ezekiel",
+          "ref": "28:2",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Ezekiel",
+          "ref": "28:9",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Malachi",
+          "ref": "3:6",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -1581,6 +1707,20 @@
         },
         {
           "book": "Genesis",
+          "ref": "9:6",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Job",
+          "ref": "38:4-7",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Nehemiah",
           "ref": "9:6",
           "role": "reply",
           "verified": false,
@@ -1738,6 +1878,27 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "30:8",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Ezekiel",
+          "ref": "37:24",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Psalms",
+          "ref": "111:7-8",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -1790,6 +1951,20 @@
           "book": "Deuteronomy",
           "ref": "27:14-26",
           "role": "context",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Kings II",
+          "ref": "23:25",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Genesis",
+          "ref": "26:5",
+          "role": "reply",
           "verified": false,
           "source": null
         }
@@ -1845,6 +2020,13 @@
         {
           "book": "Deuteronomy",
           "ref": "6:25",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Genesis",
+          "ref": "18:19",
           "role": "reply",
           "verified": false,
           "source": null
@@ -2362,6 +2544,12 @@
         "Hebrews 9:28",
         "Acts 1:11"
       ],
+      "patterns": [
+        {
+          "kind": "other",
+          "see": "Jeremiah 28:9"
+        }
+      ],
       "passages": [
         {
           "book": "Jeremiah",
@@ -2376,12 +2564,6 @@
           "role": "reply",
           "verified": false,
           "source": null
-        }
-      ],
-      "patterns": [
-        {
-          "kind": "other",
-          "see": "Jeremiah 28:9"
         }
       ]
     },
@@ -2431,6 +2613,13 @@
         {
           "book": "Job",
           "ref": "38:4-5",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "14:1",
           "role": "reply",
           "verified": false,
           "source": null
@@ -2896,6 +3085,30 @@
         "Mark 7:6-7",
         "Isaiah 29:13"
       ],
+      "flags": [
+        {
+          "kind": "greek-wording",
+          "nt": [
+            "Matthew 15:7-9",
+            "Mark 7:6-7"
+          ],
+          "tanakh": "Isaiah 29:13"
+        }
+      ],
+      "patterns": [
+        {
+          "kind": "own",
+          "see": "Isaiah 1:1"
+        },
+        {
+          "kind": "shared",
+          "see": "Jeremiah 12:2"
+        },
+        {
+          "kind": "part",
+          "see": "Isaiah 29:22-24"
+        }
+      ],
       "passages": [
         {
           "book": "Isaiah",
@@ -2938,30 +3151,6 @@
           "role": "reply",
           "verified": false,
           "source": null
-        }
-      ],
-      "flags": [
-        {
-          "kind": "greek-wording",
-          "nt": [
-            "Matthew 15:7-9",
-            "Mark 7:6-7"
-          ],
-          "tanakh": "Isaiah 29:13"
-        }
-      ],
-      "patterns": [
-        {
-          "kind": "own",
-          "see": "Isaiah 1:1"
-        },
-        {
-          "kind": "shared",
-          "see": "Jeremiah 12:2"
-        },
-        {
-          "kind": "part",
-          "see": "Isaiah 29:22-24"
         }
       ]
     },
@@ -3131,6 +3320,20 @@
         {
           "book": "Ezekiel",
           "ref": "18:20",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "24:16",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Proverbs",
+          "ref": "17:15",
           "role": "reply",
           "verified": false,
           "source": null
@@ -4454,6 +4657,34 @@
           "role": "reply",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Isaiah",
+          "ref": "43:11",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Hosea",
+          "ref": "13:4",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Psalms",
+          "ref": "146:3",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Jeremiah",
+          "ref": "17:5",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -4465,6 +4696,15 @@
         "Matthew 26:28",
         "Hebrews 9:18-22",
         "Exodus 24:8"
+      ],
+      "flags": [
+        {
+          "kind": "words-differ",
+          "nt": [
+            "Hebrews 9:18-22"
+          ],
+          "tanakh": "Exodus 24:8"
+        }
       ],
       "patterns": [
         {
@@ -4893,6 +5133,13 @@
           "kjv": "4:17",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Samuel II",
+          "ref": "14:17",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -5085,6 +5332,14 @@
           "book": "Malachi",
           "ref": "2:7",
           "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "29:1-5",
+          "role": "reply",
+          "kjv": "29:2-6",
           "verified": false,
           "source": null
         }
@@ -5321,6 +5576,20 @@
           "kjv": "18:20",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "6:25",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Ezekiel",
+          "ref": "18:5-9",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -5359,6 +5628,20 @@
         {
           "book": "Genesis",
           "ref": "4:7",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "30:11-14",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Psalms",
+          "ref": "24:3-5",
           "role": "reply",
           "verified": false,
           "source": null
@@ -5586,6 +5869,13 @@
         {
           "book": "Ezekiel",
           "ref": "44:9",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Isaiah",
+          "ref": "52:1",
           "role": "reply",
           "verified": false,
           "source": null
@@ -6496,6 +6786,35 @@
           "role": "context",
           "verified": false,
           "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "4:27-31",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Psalms",
+          "ref": "51:18-19",
+          "role": "reply",
+          "kjv": "51:16-17",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Ezekiel",
+          "ref": "33:14-16",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Jonah",
+          "ref": "3:10",
+          "role": "reply",
+          "verified": false,
+          "source": null
         }
       ]
     },
@@ -6586,6 +6905,12 @@
           ]
         }
       ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Isaiah 58:6-11"
+        }
+      ],
       "passages": [
         {
           "book": "Isaiah",
@@ -6629,12 +6954,6 @@
           "kjv": "3:18",
           "verified": false,
           "source": null
-        }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Isaiah 58:6-11"
         }
       ]
     },
@@ -6870,6 +7189,20 @@
       "cited": [
         "Daniel 9:24"
       ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Daniel 9:20"
+        },
+        {
+          "kind": "shared",
+          "see": "Psalms 78:38"
+        },
+        {
+          "kind": "word",
+          "see": "Daniel 9:24"
+        }
+      ],
       "passages": [
         {
           "book": "Daniel",
@@ -6913,20 +7246,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Daniel 9:20"
-        },
-        {
-          "kind": "shared",
-          "see": "Psalms 78:38"
-        },
-        {
-          "kind": "word",
-          "see": "Daniel 9:24"
-        }
       ]
     },
     {
@@ -6935,6 +7254,24 @@
       "topic": "prophet",
       "cited": [
         "Isaiah 9:1-3"
+      ],
+      "patterns": [
+        {
+          "kind": "own",
+          "see": "Kings II 15:29"
+        },
+        {
+          "kind": "shared",
+          "see": "Isaiah 10:27"
+        },
+        {
+          "kind": "leftout",
+          "see": "Isaiah 9:3-4"
+        },
+        {
+          "kind": "wording",
+          "see": "Isaiah 9:1"
+        }
       ],
       "passages": [
         {
@@ -6974,24 +7311,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "own",
-          "see": "Kings II 15:29"
-        },
-        {
-          "kind": "shared",
-          "see": "Isaiah 10:27"
-        },
-        {
-          "kind": "leftout",
-          "see": "Isaiah 9:3-4"
-        },
-        {
-          "kind": "wording",
-          "see": "Isaiah 9:1"
-        }
       ]
     },
     {
@@ -7000,6 +7319,20 @@
       "topic": "david",
       "cited": [
         "Psalms 89:3-4"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Psalms 89:30-38"
+        },
+        {
+          "kind": "other",
+          "see": "Ezra 2:62-63"
+        },
+        {
+          "kind": "own",
+          "see": "Ezekiel 37:21-25"
+        }
       ],
       "passages": [
         {
@@ -7032,20 +7365,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Psalms 89:30-38"
-        },
-        {
-          "kind": "other",
-          "see": "Ezra 2:62-63"
-        },
-        {
-          "kind": "own",
-          "see": "Ezekiel 37:21-25"
-        }
       ]
     },
     {
@@ -7055,6 +7374,24 @@
       "cited": [
         "Jeremiah 31:33",
         "Deuteronomy 30:6"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Deuteronomy 30:8"
+        },
+        {
+          "kind": "shared",
+          "see": "Isaiah 51:7"
+        },
+        {
+          "kind": "other",
+          "see": "Deuteronomy 10:16"
+        },
+        {
+          "kind": "own",
+          "see": "Deuteronomy 30:3"
+        }
       ],
       "passages": [
         {
@@ -7106,24 +7443,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Deuteronomy 30:8"
-        },
-        {
-          "kind": "shared",
-          "see": "Isaiah 51:7"
-        },
-        {
-          "kind": "other",
-          "see": "Deuteronomy 10:16"
-        },
-        {
-          "kind": "own",
-          "see": "Deuteronomy 30:3"
-        }
       ]
     },
     {
@@ -7133,6 +7452,28 @@
       "cited": [
         "Exodus 1:22",
         "Exodus 2:2-3"
+      ],
+      "patterns": [
+        {
+          "kind": "sign",
+          "see": "Exodus 2:4-10"
+        },
+        {
+          "kind": "named",
+          "see": "Exodus 2:10"
+        },
+        {
+          "kind": "leftout",
+          "see": "Exodus 1:15-21"
+        },
+        {
+          "kind": "shared",
+          "see": "Kings II 11:1-3"
+        },
+        {
+          "kind": "other",
+          "see": "Kings I 11:15-21"
+        }
       ],
       "passages": [
         {
@@ -7177,28 +7518,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "sign",
-          "see": "Exodus 2:4-10"
-        },
-        {
-          "kind": "named",
-          "see": "Exodus 2:10"
-        },
-        {
-          "kind": "leftout",
-          "see": "Exodus 1:15-21"
-        },
-        {
-          "kind": "shared",
-          "see": "Kings II 11:1-3"
-        },
-        {
-          "kind": "other",
-          "see": "Kings I 11:15-21"
-        }
       ]
     },
     {
@@ -7210,6 +7529,16 @@
         "1 Kings 19:18",
         "Hosea 6:7",
         "Psalms 14:2-3"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Judges 2:11-13"
+        },
+        {
+          "kind": "some",
+          "see": "Psalms 14:4-7"
+        }
       ],
       "passages": [
         {
@@ -7275,16 +7604,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Judges 2:11-13"
-        },
-        {
-          "kind": "some",
-          "see": "Psalms 14:4-7"
-        }
       ]
     },
     {
@@ -7294,6 +7613,16 @@
       "cited": [
         "Genesis 2:1-3",
         "Exodus 20:8-11"
+      ],
+      "patterns": [
+        {
+          "kind": "sign",
+          "see": "Deuteronomy 5:12-15"
+        },
+        {
+          "kind": "other",
+          "see": "Exodus 31:16-17"
+        }
       ],
       "passages": [
         {
@@ -7331,16 +7660,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "sign",
-          "see": "Deuteronomy 5:12-15"
-        },
-        {
-          "kind": "other",
-          "see": "Exodus 31:16-17"
-        }
       ]
     },
     {
@@ -7349,6 +7668,20 @@
       "topic": "divine",
       "cited": [
         "Jeremiah 2:13"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Jeremiah 2:9-13"
+        },
+        {
+          "kind": "shared",
+          "see": "Proverbs 13:14"
+        },
+        {
+          "kind": "other",
+          "see": "Numbers 23:19"
+        }
       ],
       "passages": [
         {
@@ -7393,20 +7726,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Jeremiah 2:9-13"
-        },
-        {
-          "kind": "shared",
-          "see": "Proverbs 13:14"
-        },
-        {
-          "kind": "other",
-          "see": "Numbers 23:19"
-        }
       ]
     },
     {
@@ -7416,6 +7735,20 @@
       "cited": [
         "Exodus 19:16-20",
         "Exodus 20:18-21"
+      ],
+      "patterns": [
+        {
+          "kind": "other",
+          "see": "Kings I 19:11-12"
+        },
+        {
+          "kind": "wording",
+          "see": "Deuteronomy 5:19"
+        },
+        {
+          "kind": "sign",
+          "see": "Exodus 20:15-18"
+        }
       ],
       "passages": [
         {
@@ -7470,20 +7803,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "other",
-          "see": "Kings I 19:11-12"
-        },
-        {
-          "kind": "wording",
-          "see": "Deuteronomy 5:19"
-        },
-        {
-          "kind": "sign",
-          "see": "Exodus 20:15-18"
-        }
       ]
     },
     {
@@ -7492,6 +7811,16 @@
       "topic": "trinity",
       "cited": [
         "Deuteronomy 6:4"
+      ],
+      "patterns": [
+        {
+          "kind": "word",
+          "see": "Ecclesiastes 4:8"
+        },
+        {
+          "kind": "other",
+          "see": "Isaiah 44:24"
+        }
       ],
       "passages": [
         {
@@ -7536,16 +7865,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "word",
-          "see": "Ecclesiastes 4:8"
-        },
-        {
-          "kind": "other",
-          "see": "Isaiah 44:24"
-        }
       ]
     },
     {
@@ -7554,6 +7873,16 @@
       "topic": "trinity",
       "cited": [
         "Deuteronomy 6:4"
+      ],
+      "patterns": [
+        {
+          "kind": "word",
+          "see": "Psalms 18:32"
+        },
+        {
+          "kind": "shared",
+          "see": "Judges 11:24"
+        }
       ],
       "passages": [
         {
@@ -7592,16 +7921,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "word",
-          "see": "Psalms 18:32"
-        },
-        {
-          "kind": "shared",
-          "see": "Judges 11:24"
-        }
       ]
     },
     {
@@ -7611,6 +7930,20 @@
       "cited": [
         "Deuteronomy 32:15-17",
         "Habakkuk 3:3"
+      ],
+      "patterns": [
+        {
+          "kind": "word",
+          "see": "Deuteronomy 32:17"
+        },
+        {
+          "kind": "shared",
+          "see": "Samuel I 28:13"
+        },
+        {
+          "kind": "other",
+          "see": "Judges 11:24"
+        }
       ],
       "passages": [
         {
@@ -7662,20 +7995,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "word",
-          "see": "Deuteronomy 32:17"
-        },
-        {
-          "kind": "shared",
-          "see": "Samuel I 28:13"
-        },
-        {
-          "kind": "other",
-          "see": "Judges 11:24"
-        }
       ]
     },
     {
@@ -7685,6 +8004,24 @@
       "cited": [
         "Isaiah 53:2",
         "Isaiah 9:6"
+      ],
+      "patterns": [
+        {
+          "kind": "shared",
+          "see": "Ezekiel 19:13"
+        },
+        {
+          "kind": "own",
+          "see": "Isaiah 49:3"
+        },
+        {
+          "kind": "wording",
+          "see": "Isaiah 9:5"
+        },
+        {
+          "kind": "tense",
+          "see": "Isaiah 53:2"
+        }
       ],
       "passages": [
         {
@@ -7730,20 +8067,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "shared",
-          "see": "Ezekiel 19:13"
-        },
-        {
-          "kind": "own",
-          "see": "Isaiah 49:3"
-        },
-        {
-          "kind": "wording",
-          "see": "Isaiah 9:5"
-        }
       ]
     },
     {
@@ -7752,6 +8075,24 @@
       "topic": "faith",
       "cited": [
         "Ezekiel 36:24-28"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Ezekiel 36:22-23"
+        },
+        {
+          "kind": "part",
+          "see": "Ezekiel 36:29-31"
+        },
+        {
+          "kind": "sign",
+          "see": "Numbers 19:13"
+        },
+        {
+          "kind": "shared",
+          "see": "Ezekiel 18:31"
+        }
       ],
       "passages": [
         {
@@ -7796,24 +8137,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Ezekiel 36:22-23"
-        },
-        {
-          "kind": "part",
-          "see": "Ezekiel 36:29-31"
-        },
-        {
-          "kind": "sign",
-          "see": "Numbers 19:13"
-        },
-        {
-          "kind": "shared",
-          "see": "Ezekiel 18:31"
-        }
       ]
     },
     {
@@ -7822,6 +8145,16 @@
       "topic": "david",
       "cited": [
         "Ezekiel 37:24"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Ezekiel 37:21-28"
+        },
+        {
+          "kind": "part",
+          "see": "Ezekiel 45:22"
+        }
       ],
       "passages": [
         {
@@ -7859,16 +8192,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Ezekiel 37:21-28"
-        },
-        {
-          "kind": "part",
-          "see": "Ezekiel 45:22"
-        }
       ]
     },
     {
@@ -7880,6 +8203,16 @@
         "Zechariah 14:8-9",
         "Zechariah 14:16-18",
         "Isaiah 49:6"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Micah 4:3-4"
+        },
+        {
+          "kind": "own",
+          "see": "Isaiah 49:3"
+        }
       ],
       "passages": [
         {
@@ -7938,16 +8271,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Micah 4:3-4"
-        },
-        {
-          "kind": "own",
-          "see": "Isaiah 49:3"
-        }
       ]
     },
     {
@@ -7956,6 +8279,20 @@
       "topic": "prophet",
       "cited": [
         "Numbers 24:17"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Numbers 24:18-19"
+        },
+        {
+          "kind": "own",
+          "see": "Numbers 24:15"
+        },
+        {
+          "kind": "named",
+          "see": "Samuel II 8:2"
+        }
       ],
       "passages": [
         {
@@ -7993,20 +8330,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Numbers 24:18-19"
-        },
-        {
-          "kind": "own",
-          "see": "Numbers 24:15"
-        },
-        {
-          "kind": "named",
-          "see": "Samuel II 8:2"
-        }
       ]
     },
     {
@@ -8016,6 +8339,28 @@
       "cited": [
         "Isaiah 41:17",
         "Isaiah 53:2-4"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Isaiah 41:14-20"
+        },
+        {
+          "kind": "named",
+          "see": "Isaiah 41:8"
+        },
+        {
+          "kind": "shared",
+          "see": "Psalms 86:1"
+        },
+        {
+          "kind": "some",
+          "see": "Isaiah 41:17"
+        },
+        {
+          "kind": "tense",
+          "see": "Isaiah 53:2"
+        }
       ],
       "passages": [
         {
@@ -8060,24 +8405,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Isaiah 41:14-20"
-        },
-        {
-          "kind": "named",
-          "see": "Isaiah 41:8"
-        },
-        {
-          "kind": "shared",
-          "see": "Psalms 86:1"
-        },
-        {
-          "kind": "some",
-          "see": "Isaiah 41:17"
-        }
       ]
     },
     {
@@ -8086,6 +8413,24 @@
       "topic": "sin",
       "cited": [
         "Psalms 58:3"
+      ],
+      "patterns": [
+        {
+          "kind": "some",
+          "see": "Psalms 58:4"
+        },
+        {
+          "kind": "leftout",
+          "see": "Psalms 58:11-12"
+        },
+        {
+          "kind": "shared",
+          "see": "Jeremiah 1:5"
+        },
+        {
+          "kind": "other",
+          "see": "Ezekiel 18:21-22"
+        }
       ],
       "passages": [
         {
@@ -8133,24 +8478,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "some",
-          "see": "Psalms 58:4"
-        },
-        {
-          "kind": "leftout",
-          "see": "Psalms 58:11-12"
-        },
-        {
-          "kind": "shared",
-          "see": "Jeremiah 1:5"
-        },
-        {
-          "kind": "other",
-          "see": "Ezekiel 18:21-22"
-        }
       ]
     },
     {
@@ -8160,6 +8487,16 @@
       "cited": [
         "Esther 4:16",
         "Esther 8:3"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Esther 4:13-17"
+        },
+        {
+          "kind": "other",
+          "see": "Exodus 32:30-33"
+        }
       ],
       "passages": [
         {
@@ -8197,16 +8534,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Esther 4:13-17"
-        },
-        {
-          "kind": "other",
-          "see": "Exodus 32:30-33"
-        }
       ]
     },
     {
@@ -8215,6 +8542,16 @@
       "topic": "coming",
       "cited": [
         "Isaiah 25:9"
+      ],
+      "patterns": [
+        {
+          "kind": "named",
+          "see": "Isaiah 25:9"
+        },
+        {
+          "kind": "shared",
+          "see": "Exodus 15:2"
+        }
       ],
       "passages": [
         {
@@ -8245,16 +8582,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "named",
-          "see": "Isaiah 25:9"
-        },
-        {
-          "kind": "shared",
-          "see": "Exodus 15:2"
-        }
       ]
     },
     {
@@ -8263,6 +8590,28 @@
       "topic": "divine",
       "cited": [
         "Exodus 15:1-3"
+      ],
+      "patterns": [
+        {
+          "kind": "shared",
+          "see": "Samuel I 16:18"
+        },
+        {
+          "kind": "other",
+          "see": "Numbers 23:19"
+        },
+        {
+          "kind": "named",
+          "see": "Exodus 15:3"
+        },
+        {
+          "kind": "word",
+          "see": "Isaiah 42:13"
+        },
+        {
+          "kind": "leftout",
+          "see": "Exodus 15:1-11"
+        }
       ],
       "passages": [
         {
@@ -8307,28 +8656,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "shared",
-          "see": "Samuel I 16:18"
-        },
-        {
-          "kind": "other",
-          "see": "Numbers 23:19"
-        },
-        {
-          "kind": "named",
-          "see": "Exodus 15:3"
-        },
-        {
-          "kind": "word",
-          "see": "Isaiah 42:13"
-        },
-        {
-          "kind": "leftout",
-          "see": "Exodus 15:1-11"
-        }
       ]
     },
     {
@@ -8337,6 +8664,20 @@
       "topic": "divine",
       "cited": [
         "Psalms 23:1-6"
+      ],
+      "patterns": [
+        {
+          "kind": "own",
+          "see": "Psalms 23:1"
+        },
+        {
+          "kind": "named",
+          "see": "Psalms 23:6"
+        },
+        {
+          "kind": "other",
+          "see": "Hosea 11:9"
+        }
       ],
       "passages": [
         {
@@ -8374,20 +8715,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "own",
-          "see": "Psalms 23:1"
-        },
-        {
-          "kind": "named",
-          "see": "Psalms 23:6"
-        },
-        {
-          "kind": "other",
-          "see": "Hosea 11:9"
-        }
       ]
     },
     {
@@ -8396,6 +8723,24 @@
       "topic": "coming",
       "cited": [
         "Micah 7:5-6"
+      ],
+      "patterns": [
+        {
+          "kind": "own",
+          "see": "Micah 1:1"
+        },
+        {
+          "kind": "leftout",
+          "see": "Micah 7:1-7"
+        },
+        {
+          "kind": "shared",
+          "see": "Jeremiah 9:3-5"
+        },
+        {
+          "kind": "other",
+          "see": "Malachi 3:23-24"
+        }
       ],
       "passages": [
         {
@@ -8434,24 +8779,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "own",
-          "see": "Micah 1:1"
-        },
-        {
-          "kind": "leftout",
-          "see": "Micah 7:1-7"
-        },
-        {
-          "kind": "shared",
-          "see": "Jeremiah 9:3-5"
-        },
-        {
-          "kind": "other",
-          "see": "Malachi 3:23-24"
-        }
       ]
     },
     {
@@ -8461,6 +8788,16 @@
       "cited": [
         "1 Samuel 15:22",
         "Deuteronomy 6:5"
+      ],
+      "patterns": [
+        {
+          "kind": "shared",
+          "see": "Kings II 23:25"
+        },
+        {
+          "kind": "leftout",
+          "see": "Samuel I 15:20-23"
+        }
       ],
       "passages": [
         {
@@ -8513,16 +8850,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "shared",
-          "see": "Kings II 23:25"
-        },
-        {
-          "kind": "leftout",
-          "see": "Samuel I 15:20-23"
-        }
       ]
     },
     {
@@ -8533,6 +8860,24 @@
         "2 Kings 13:21",
         "1 Kings 17:17-22",
         "2 Kings 4:32-35"
+      ],
+      "patterns": [
+        {
+          "kind": "sign",
+          "see": "Kings II 13:20-21"
+        },
+        {
+          "kind": "own",
+          "see": "Kings I 17:22"
+        },
+        {
+          "kind": "leftout",
+          "see": "Kings II 13:22-23"
+        },
+        {
+          "kind": "other",
+          "see": "Amos 5:4"
+        }
       ],
       "passages": [
         {
@@ -8591,24 +8936,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "sign",
-          "see": "Kings II 13:20-21"
-        },
-        {
-          "kind": "own",
-          "see": "Kings I 17:22"
-        },
-        {
-          "kind": "leftout",
-          "see": "Kings II 13:22-23"
-        },
-        {
-          "kind": "other",
-          "see": "Amos 5:4"
-        }
       ]
     },
     {
@@ -8617,6 +8944,20 @@
       "topic": "divine",
       "cited": [
         "Malachi 3:1"
+      ],
+      "patterns": [
+        {
+          "kind": "named",
+          "see": "Malachi 3:23"
+        },
+        {
+          "kind": "leftout",
+          "see": "Malachi 2:17"
+        },
+        {
+          "kind": "part",
+          "see": "Malachi 3:5"
+        }
       ],
       "passages": [
         {
@@ -8663,20 +9004,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "named",
-          "see": "Malachi 3:23"
-        },
-        {
-          "kind": "leftout",
-          "see": "Malachi 2:17"
-        },
-        {
-          "kind": "part",
-          "see": "Malachi 3:5"
-        }
       ]
     },
     {
@@ -8686,6 +9013,16 @@
       "cited": [
         "Deuteronomy 17:6",
         "Deuteronomy 19:15"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Deuteronomy 17:2-7"
+        },
+        {
+          "kind": "other",
+          "see": "Isaiah 43:10-12"
+        }
       ],
       "passages": [
         {
@@ -8730,16 +9067,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Deuteronomy 17:2-7"
-        },
-        {
-          "kind": "other",
-          "see": "Isaiah 43:10-12"
-        }
       ]
     },
     {
@@ -8752,6 +9079,20 @@
         "1 Chronicles 3:17-18",
         "2 Kings 25:27-28",
         "Haggai 2:23"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Jeremiah 22:24-30"
+        },
+        {
+          "kind": "own",
+          "see": "Haggai 1:1"
+        },
+        {
+          "kind": "other",
+          "see": "Jeremiah 36:30"
+        }
       ],
       "passages": [
         {
@@ -8810,20 +9151,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Jeremiah 22:24-30"
-        },
-        {
-          "kind": "own",
-          "see": "Haggai 1:1"
-        },
-        {
-          "kind": "other",
-          "see": "Jeremiah 36:30"
-        }
       ]
     },
     {
@@ -8836,6 +9163,24 @@
         "1 Samuel 8:7",
         "Deuteronomy 33:5",
         "1 Chronicles 29:23"
+      ],
+      "patterns": [
+        {
+          "kind": "named",
+          "see": "Chronicles I 28:5-6"
+        },
+        {
+          "kind": "part",
+          "see": "Samuel II 7:14"
+        },
+        {
+          "kind": "leftout",
+          "see": "Samuel I 8:5-7"
+        },
+        {
+          "kind": "shared",
+          "see": "Chronicles I 29:23"
+        }
       ],
       "passages": [
         {
@@ -8909,24 +9254,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "named",
-          "see": "Chronicles I 28:5-6"
-        },
-        {
-          "kind": "part",
-          "see": "Samuel II 7:14"
-        },
-        {
-          "kind": "leftout",
-          "see": "Samuel I 8:5-7"
-        },
-        {
-          "kind": "shared",
-          "see": "Chronicles I 29:23"
-        }
       ]
     },
     {
@@ -8938,6 +9265,16 @@
         "Exodus 20:18-19",
         "Exodus 32:11-14",
         "Isaiah 6:5-7"
+      ],
+      "patterns": [
+        {
+          "kind": "some",
+          "see": "Exodus 19:6"
+        },
+        {
+          "kind": "part",
+          "see": "Exodus 32:30-33"
+        }
       ],
       "passages": [
         {
@@ -8997,16 +9334,6 @@
           "verified": false,
           "source": null
         }
-      ],
-      "patterns": [
-        {
-          "kind": "some",
-          "see": "Exodus 19:6"
-        },
-        {
-          "kind": "part",
-          "see": "Exodus 32:30-33"
-        }
       ]
     },
     {
@@ -9015,6 +9342,16 @@
       "topic": "types",
       "cited": [
         "Zechariah 10:9-11"
+      ],
+      "patterns": [
+        {
+          "kind": "leftout",
+          "see": "Zechariah 10:6-12"
+        },
+        {
+          "kind": "other",
+          "see": "Jeremiah 23:7-8"
+        }
       ],
       "passages": [
         {
@@ -9044,16 +9381,6 @@
           "role": "reply",
           "verified": false,
           "source": null
-        }
-      ],
-      "patterns": [
-        {
-          "kind": "leftout",
-          "see": "Zechariah 10:6-12"
-        },
-        {
-          "kind": "other",
-          "see": "Jeremiah 23:7-8"
         }
       ]
     }

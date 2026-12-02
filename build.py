@@ -110,6 +110,7 @@ PATTERNS = {
     "own": ("Its own time or speaker", "The time or the speaker is given in {see}."),
     "wording": ("Rests on a translation", "Compare the Hebrew, the 1917 English and the King James wordings of {see}."),
     "word": ("Rests on one word or its form", "Compare the word or its form in {see}."),
+    "tense": ("Tense of a verb changed", "Compare the tense of the verbs in {see}."),
     "sign": ("Story or ritual read as a sign", "The story or ritual itself: {see}."),
     "some": ("Some made into all", "Compare who is spoken of in {see}."),
     "mismatch": ("Quotation does not match", "See the source check."),

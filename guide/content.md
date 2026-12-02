@@ -121,6 +121,7 @@ most plainly.
 | `own` | Its own time or speaker |
 | `wording` | Rests on a translation |
 | `word` | Rests on one word or its form |
+| `tense` | Tense of a verb changed |
 | `sign` | Story or ritual read as a sign |
 | `some` | Some made into all |
 
