@@ -2362,10 +2362,26 @@
         "Hebrews 9:28",
         "Acts 1:11"
       ],
-      "passages": [],
-      "flags": [
+      "passages": [
         {
-          "kind": "rework"
+          "book": "Jeremiah",
+          "ref": "28:8-9",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Deuteronomy",
+          "ref": "18:21-22",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        }
+      ],
+      "patterns": [
+        {
+          "kind": "other",
+          "see": "Jeremiah 28:9"
         }
       ]
     },
@@ -4035,7 +4051,7 @@
       "patterns": [
         {
           "kind": "sign",
-          "see": "Exodus 16:28-35"
+          "see": "Exodus 16:32-35"
         },
         {
           "kind": "leftout",
@@ -4066,7 +4082,7 @@
         },
         {
           "book": "Exodus",
-          "ref": "16:28-35",
+          "ref": "16:32-35",
           "role": "context",
           "verified": false,
           "source": null
@@ -5493,16 +5509,12 @@
       ],
       "patterns": [
         {
+          "kind": "wording",
+          "see": "Job 19:26"
+        },
+        {
           "kind": "own",
           "see": "Job 42:5"
-        },
-        {
-          "kind": "leftout",
-          "see": "Job 19:23-27"
-        },
-        {
-          "kind": "other",
-          "see": "Jeremiah 50:34"
         }
       ],
       "passages": [
@@ -5521,23 +5533,11 @@
           "source": null
         },
         {
-          "book": "Jeremiah",
-          "ref": "50:34",
-          "role": "reply",
-          "verified": false,
-          "source": null
-        },
-        {
           "book": "Job",
           "ref": "42:5",
           "role": "reply",
           "verified": false,
           "source": null
-        }
-      ],
-      "flags": [
-        {
-          "kind": "rework"
         }
       ]
     },
@@ -7606,11 +7606,6 @@
         "Deuteronomy 32:15-17",
         "Habakkuk 3:3"
       ],
-      "flags": [
-        {
-          "kind": "rework"
-        }
-      ],
       "passages": [
         {
           "book": "Deuteronomy",
@@ -7634,6 +7629,20 @@
           "source": null
         },
         {
+          "book": "Samuel I",
+          "ref": "28:13-14",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
+          "book": "Judges",
+          "ref": "11:24",
+          "role": "reply",
+          "verified": false,
+          "source": null
+        },
+        {
           "book": "Exodus",
           "ref": "7:1",
           "role": "reply",
@@ -7650,16 +7659,16 @@
       ],
       "patterns": [
         {
-          "kind": "leftout",
-          "see": "Deuteronomy 32:18"
-        },
-        {
-          "kind": "wording",
-          "see": "Exodus 7:1"
+          "kind": "word",
+          "see": "Deuteronomy 32:17"
         },
         {
           "kind": "shared",
-          "see": "Kings I 11:5"
+          "see": "Samuel I 28:13"
+        },
+        {
+          "kind": "other",
+          "see": "Judges 11:24"
         }
       ]
     },

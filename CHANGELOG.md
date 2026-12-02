@@ -4,6 +4,8 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Third attempt at the last four claims marked "Answer being reworked". C-036, C-088 and
+  C-120 now have answers; C-064 (the manna) is still so marked, with no answering passage.
 - Lines rebuilt: 15 lines (L-01 to L-15), ordered by judgement. Line 1 is Isaiah 53; then
   blood and atonement, sin, the Law, the birth, Psalm 22 and the passion psalms, the passion
   week and the rising, a divine Messiah, the Trinity, God seen and the angel, the timetable,
