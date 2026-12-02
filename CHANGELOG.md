@@ -4,6 +4,11 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Answers reworked for 36 claims on the most often cited prophecies (Psalms 2, 16, 22, 110
+  and 118; Isaiah 7, 9, 40, 42 and 61; Jeremiah 31; Daniel 9; Micah 5; Zechariah 9, 11 and 12;
+  Malachi 3; Genesis 12, 22 and 49; Exodus 12; Deuteronomy 18), checked by blind grading.
+  Five (C-002, C-007, C-016, C-055, C-090) are still marked "Answer being reworked".
+  75 claims are now so marked. Unused chapters removed from the stored texts.
 - **Claims renumbered.** The 132 retired claims were taken out of the data, and the 140 in
   use renumbered C-001 to C-140 in their old order; lines renumbered L-01 to L-03. Every
   address changed: old links and older copies of the book point to different claims.
