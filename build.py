@@ -7,7 +7,8 @@ Reads   data/claims.json            the claims and the passages listed against t
         data/texts/tanakh.json      JPS 1917 English + Hebrew text (public domain)
         data/texts/kjv.json         King James Version text (public domain)
         site/style.css              the one stylesheet
-        site/workbench.js           the one script (search and filters on the front page)
+        site/workbench.js           the front page's script (search, filters and reader)
+        site/theme.js               the light/dark button on every page
 Writes  docs/                       the finished website (GitHub Pages serves this folder)
 
 Uses only the Python standard library and does not touch the network.
@@ -15,7 +16,7 @@ Uses only the Python standard library and does not touch the network.
 Every piece of text from the data files is HTML-escaped before it is written,
 so nothing in the data can add markup or scripts to a page. When it finishes,
 the build runs check_output() over everything it wrote and refuses to finish
-if any page contains a script other than site/workbench.js, an inline event
+if any page contains a script other than site/workbench.js and site/theme.js, an inline event
 handler, a frame other than the front page's reader pane, or any link to or
 resource from another website. The site is self-contained: it links only to
 its own pages.
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "docs"
 SCRIPT = "workbench.js"
+THEME = "theme.js"
 # The book, made by tools/build_book.py, published as a download if it exists.
 BOOK_SRC = ROOT / "book" / "Emet.pdf"
 BOOK = "Emet.pdf"
@@ -42,8 +44,9 @@ BOOK = "Emet.pdf"
 SITE_PATH = "/Emet/"
 
 # One policy for every page. Scripts, styles and frames may come only from this
-# site (there is exactly one script, workbench.js, and one frame, the reader
-# pane on the front page). Nothing else may be loaded, and the browser blocks
+# site (there are exactly two scripts, workbench.js on the front page and
+# theme.js on every page with a header, and one frame, the reader pane on the
+# front page). Nothing else may be loaded, and the browser blocks
 # all network requests from the script (default-src 'none'). Forms may submit
 # only to this site. The pages contain no links to other websites at all.
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
@@ -156,6 +159,8 @@ NT_BOOKS = set(BOOK_GROUPS[3][1])
 READER_IFRAME = ('<iframe id="reader" name="reader" title="Selected claim" src="welcome.html" '
                  'sandbox="allow-same-origin allow-top-navigation-by-user-activation"></iframe>')
 SCRIPT_TAG = f'<script src="{SCRIPT}" defer></script>'
+# Loaded in <head> without defer, so a chosen theme applies before the page is drawn.
+THEME_RE = re.compile(r'<script src="(?:\.\./)*(?:%s)?%s"></script>' % (re.escape(SITE_PATH), re.escape(THEME)))
 
 
 def esc(text):
@@ -214,8 +219,9 @@ def verse_list(ref, chapters):
 
 # ---------------------------------------------------------------- page frames
 
-def head(title, up, description="", script=False):
-    js = f"\n{SCRIPT_TAG}" if script else ""
+def head(title, up, description="", script=False, theme=False):
+    js = f'\n<script src="{up}{THEME}"></script>' if theme else ""
+    js += f"\n{SCRIPT_TAG}" if script else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -249,7 +255,7 @@ def page(title, body, depth, description="", workbench=False, up=None):
   <p><strong>Unverified draft.</strong> Verse lists have not yet been checked against
   a rabbinic source. <a href="{up}about/">About this site</a>.</p>
 </footer>"""
-    return f"""{head(title, up, description, script=workbench)}
+    return f"""{head(title, up, description, script=workbench, theme=True)}
 <body class="{'app' if workbench else 'doc'}">
 <header class="top"><div class="top-inner">
   <a class="brand" href="{home}">Emet <span lang="he">אמת</span></a>
@@ -261,6 +267,7 @@ def page(title, body, depth, description="", workbench=False, up=None):
     <a href="{up}verses/">Passages</a>
     <a href="{up}about/">About</a>{book_link(up)}
   </nav>{search}
+  <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
 </div></header>
 <main{' class="wide"' if workbench else ''}>
 {body}
@@ -1415,12 +1422,16 @@ def check_output():
             continue
         text = path.read_text("utf-8")
         if path.suffix == ".js":
-            if rel != SCRIPT or text != (ROOT / "site" / SCRIPT).read_text("utf-8"):
+            if rel not in (SCRIPT, THEME) or text != (ROOT / "site" / rel).read_text("utf-8"):
                 problems.append(f"docs/{rel}: unexpected script file")
             # Check the code itself, not the comments that explain it.
             code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
             code = re.sub(r"^\s*//.*$", "", code, flags=re.M)
+            # theme.js may keep one word, "light" or "dark", in localStorage; nothing else may.
+            allowed = {"localStorage"} if rel == THEME else set()
             for word in FORBIDDEN_JS:
+                if word in allowed:
+                    continue
                 if word in code:
                     problems.append(f"docs/{rel}: script uses {word!r}")
             continue
@@ -1432,6 +1443,8 @@ def check_output():
                 problems.append(f"docs/{rel}: missing Content-Security-Policy")
             front = rel == "index.html"
             scripts = re.findall(r"<\s*script\b[^>]*>(?:.*?</\s*script\s*>)?", text, re.I | re.S)
+            if scripts and THEME_RE.fullmatch(scripts[0]):
+                scripts = scripts[1:]
             if scripts != ([SCRIPT_TAG] if front else []):
                 problems.append(f"docs/{rel}: unexpected script tags {scripts!r}")
             frames = re.findall(r"<\s*iframe\b[^>]*>", text, re.I)
@@ -1480,6 +1493,7 @@ def main():
     (OUT / ".nojekyll").write_text("")  # serve files as-is, no Jekyll processing
     shutil.copy(ROOT / "site" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "site" / SCRIPT, OUT / SCRIPT)
+    shutil.copy(ROOT / "site" / THEME, OUT / THEME)
     if BOOK_SRC.exists():
         shutil.copy(BOOK_SRC, OUT / BOOK)
 

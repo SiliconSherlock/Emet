@@ -4,6 +4,8 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- A light/dark button in the header of every page. The site still follows the device's
+  setting until the button is pressed; after that, the choice is kept in this browser.
 - The review page can now do the whole job in a browser, on your own computer: add a new
   claim with the verses it cites and the passages listed in answer, add source-check labels,
   edit the lines, and rebuild the book and website and run the tests with one button. Verse

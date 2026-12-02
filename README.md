@@ -55,7 +55,8 @@ data/claims.json            the content: every claim and its passages (edit this
 data/texts/tanakh.json      Hebrew + JPS 1917 English text (downloaded, public domain)
 data/texts/kjv.json         King James Version text (downloaded, public domain)
 site/style.css              the one stylesheet
-site/workbench.js           the one script: search, filters and reader on the front page
+site/workbench.js           the front page's script: search, filters and reader
+site/theme.js               the light/dark button on every page
 build.py                    turns the data into the website (standard-library Python)
 tools/fetch_texts.py        downloads verse text for newly added chapters
 tools/build_book.py         makes the book, book/Emet.pdf

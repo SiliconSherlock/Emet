@@ -248,7 +248,7 @@ class Output(unittest.TestCase):
         claims = copy.deepcopy(DOC["claims"])
         claims[0]["claim"] = "<script>alert(1)</script>"
         page = build.claim_page(0, claims, TANAKH, KJV, DOC["status_note"])
-        self.assertNotIn("<script", page)
+        self.assertNotIn("<script>alert", page)
         self.assertIn("&lt;script&gt;", page)
 
     def test_safety_check(self):

@@ -31,7 +31,8 @@ dependencies are Python's standard library and, for the book, Chrome.
 | `data/texts/kjv.json` | King James by book and chapter | `fetch_texts.py` |
 | `build.py` | checks the data, writes the site, checks the output | hand |
 | `site/style.css` | the website's stylesheet | hand |
-| `site/workbench.js` | the only script, for the front page | hand |
+| `site/workbench.js` | the front page's script: search, filters and reader | hand |
+| `site/theme.js` | the light/dark button in every page's header; keeps the choice in the browser | hand |
 | `site/book.css` | the book's stylesheet | hand |
 | `tools/fetch_texts.py` | downloads verse text; the only code that uses the network | hand |
 | `tools/build_book.py` | lays out the book and prints it with Chrome | hand |

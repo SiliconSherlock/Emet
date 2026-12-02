@@ -37,8 +37,15 @@
   --hebrew: "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Times New Roman", "David", serif;
 }
 
+/* Dark colours: from the device's setting, unless the header button chose
+   light; or from the button alone. The page's color-scheme also tells the
+   reader pane on the front page which set to use. */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #131416;
     --side-bg: #18191c;
     --fg: #ebe7e0;
@@ -68,6 +75,37 @@
     --s-ink-low: #ffffff; --s-ink-high: #14171c;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #131416;
+  --side-bg: #18191c;
+  --fg: #ebe7e0;
+  --muted: #a8a196;
+  --line: #2b2d31;
+  --line-strong: #44474d;
+  --card: #1c1d20;
+  --card-foot: #18191c;
+  --hover: #23252a;
+  --he-bg: #222327;
+  --quote-bg: #1b2230;
+  --bar: #0f1c31;
+  --bar-link: #b6c8e6;
+  --accent: #8db6f0;
+  --on-accent: #0f1c31;
+  --accent-soft: #1f2b3d;
+  --hl: #5c4a12;
+  --warn-bg: #2b2414;
+  --warn-fg: #f0d58c;
+  --cited: #8db6f0;
+  --context: #a59a87;
+  --context-soft: #2a2925;
+  --reply: #7fcb93;
+  --reply-soft: #1d2d22;
+  --bar-fill: #5598e7;
+  --s1: #0d366b; --s2: #184f95; --s3: #2a78d6; --s4: #6da7ec; --s5: #cde2fb;
+  --s-ink-low: #ffffff; --s-ink-high: #14171c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
 }
 
 * { box-sizing: border-box; }
@@ -187,6 +225,24 @@ button {
 .top-search input { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .2); color: var(--bar-fg); font-size: .95rem; }
 .top-search input::placeholder { color: var(--bar-link); opacity: .8; }
 .top-search button { background: var(--bar-fg); color: var(--bar); font-size: .9rem; }
+.theme-toggle {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bar-fg);
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, .12); }
+.theme-toggle[hidden] { display: none; }
+/* With no search box beside it, the button goes to the right-hand end. */
+.top-inner > nav + .theme-toggle { margin-left: auto; }
 /* The first line is as tall as the search box, with or without one on the page. */
 @media (min-width: 641px) {
   .brand { line-height: 2.75rem; }
@@ -194,6 +250,9 @@ button {
 }
 @media (max-width: 640px) {
   .top-search { flex-basis: 100%; max-width: none; margin-left: 0; }
+  /* On a phone the button sits at the right of the first line, beside the name. */
+  .brand { order: -2; }
+  .theme-toggle { order: -1; margin-left: auto; }
 }
 
 /* segmented "where the book appears" control */
