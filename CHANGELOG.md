@@ -4,6 +4,9 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Second attempt at the 18 claims still marked "Answer being reworked", checked by blind
+  grading. 14 now have answers; four are still so marked (C-036, C-064, C-088, C-120), and
+  C-036 and C-064 have no answering passage yet.
 - Answers reworked for the other 49 claims marked "Answer being reworked" (sin and atonement,
   types and pictures, Ezekiel 36 and 37, Isaiah 6, 11, 25, 29, 45 and 52, Job, Joel, Psalms 23,
   45 and 89, and others), checked by blind grading. Ten are still so marked (C-036, C-064,
