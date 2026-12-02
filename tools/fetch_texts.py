@@ -133,8 +133,9 @@ def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
 
 
-def needed():
-    doc = json.loads(CLAIMS.read_text("utf-8"))
+def needed(doc=None):
+    """The chapters the claims use. Without a document, those of data/claims.json."""
+    doc = doc or json.loads(CLAIMS.read_text("utf-8"))
     tanakh, kjv = set(), set()
     for claim in doc["claims"]:
         for p in claim["passages"]:
@@ -152,8 +153,8 @@ def needed():
     return sorted(tanakh), sorted(kjv)
 
 
-def main():
-    tanakh_need, kjv_need = needed()
+def main(doc=None):
+    tanakh_need, kjv_need = needed(doc)
     tanakh = load(TANAKH_OUT)
     kjv = load(KJV_OUT)
 

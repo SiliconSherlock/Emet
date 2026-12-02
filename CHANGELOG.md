@@ -4,6 +4,11 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- The review page can now do the whole job in a browser, on your own computer: add a new
+  claim with the verses it cites and the passages listed in answer, add source-check labels,
+  edit the lines, and rebuild the book and website and run the tests with one button. Verse
+  text appears as a reference is typed, downloading the chapter if needed, and the rebuilt
+  website can be opened from the page before publishing.
 - Audit of how each claim is built. 42 answering passages added to 26 claims (among them the
   two kings of Isaiah 7, the prophet who gives a sign in Deuteronomy 13, "thou art man, and
   not God" in Ezekiel 28, repentance in exile in Deuteronomy 4 and Ezekiel 33, and "beside Me

@@ -59,7 +59,7 @@ site/workbench.js           the one script: search, filters and reader on the fr
 build.py                    turns the data into the website (standard-library Python)
 tools/fetch_texts.py        downloads verse text for newly added chapters
 tools/build_book.py         makes the book, book/Emet.pdf
-tools/review.py             a local page for verifying and correcting the content
+tools/review.py             a local page for adding, verifying and correcting the content
 tools/renumber.py           removes retired claims and renumbers the rest
 tests/                      automatic tests
 guide/                      the technical guide
@@ -94,7 +94,7 @@ http://localhost:8000/:
 python3 -m http.server --directory docs 8000
 ```
 
-To verify or correct the content in a browser, run this and open
+To add claims, or verify or correct the content, in a browser, run this and open
 http://127.0.0.1:8770/:
 
 ```bash
@@ -107,7 +107,7 @@ python3 tools/review.py
 |---|---|
 | [Using the site](guide/using-the-site.md) | looking up claims |
 | [Editing the content](guide/content.md) | adding and changing claims and passages |
-| [Reviewing the content](guide/reviewing.md) | verifying and correcting passages in a browser |
+| [Reviewing and adding content](guide/reviewing.md) | adding claims and verifying passages in a browser |
 | [Development](guide/development.md) | changing the code |
 | [Administration](guide/administration.md) | publishing, settings, releases, backups |
 | [Architecture](guide/architecture.md) | how it fits together |

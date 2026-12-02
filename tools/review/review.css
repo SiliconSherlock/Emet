@@ -50,3 +50,12 @@ ul.fixed li { display: flex; gap: .5rem; align-items: baseline; padding: .15rem 
   nav { max-height: 40vh; }
   .text { grid-template-columns: 1fr; }
 }
+header a { color: #fff; font-size: .9rem; }
+a.preview { font-size: .9rem; margin-left: auto; }
+.flag { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: end; padding: .4rem 0; border-bottom: 1px solid #ece7dd; }
+.flag label { margin-top: 0; }
+.line { background: #fff; border: 1px solid #d8d2c6; border-radius: 8px; padding: .5rem .8rem; margin: .6rem 0; }
+.line h3 { margin: 0 0 .3rem !important; display: flex; gap: .6rem; align-items: center; }
+.line ol { margin: 0; padding-left: 1.6rem; font-size: .9rem; }
+.line li { padding: .1rem 0; }
+.line li button { padding: 0 .4rem; font-size: .8rem; margin-left: .2rem; }

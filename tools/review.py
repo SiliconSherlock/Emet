@@ -6,8 +6,10 @@
 It shows each claim with its passages in Hebrew and English, and saves what the
 reviewer changes straight into data/claims.json: passages marked verified (with
 the source they were checked against), passages added, removed or corrected,
-wording, patterns, source-check labels, and claims retired. Every save is
-checked by the same rules as the site build, and refused if it breaks one.
+wording, patterns, source-check labels, new claims, lines, and claims retired.
+Every save is checked by the same rules as the site build, and refused if it
+breaks one. It can also download verse text, rebuild the book and the website,
+run the tests, and show the rebuilt website under /site/.
 Reviewer's notes go to data/review-notes.json, which the site and book never show
 (it is still a file in the repository).
 
@@ -22,6 +24,7 @@ import json
 import re
 import subprocess
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -30,10 +33,20 @@ sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
 import build  # noqa: E402  (the site builder: its checks and helpers)
+sys.path.insert(0, str(ROOT / "tools"))
+import fetch_texts  # noqa: E402  (downloads verse text)
 
 UI = ROOT / "tools" / "review"
 FILES = {"/": ("index.html", "text/html"), "/review.js": ("review.js", "text/javascript"),
          "/review.css": ("review.css", "text/css")}
+SITE = ROOT / "docs"  # the rebuilt website, shown under /site/ so a claim can be seen as published
+SITE_CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; "
+            "base-uri 'none'; form-action 'self'")
+SITE_KINDS = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".pdf": "application/pdf",
+              ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
+              ".txt": "text/plain"}
+NEW = "new"  # the address of a claim that has no number yet
+BUSY = threading.Lock()  # one download, rebuild or save at a time
 DEFAULT_CLAIMS = build.DATA / "claims.json"
 CLAIMS = DEFAULT_CLAIMS
 # The page may load only its own files and talk only to this server.
@@ -100,12 +113,18 @@ def clean_claim(old, new):
 def apply_edit(doc, cid, new, tanakh, kjv):
     """(the new document, problems). Nothing is written; the document is unchanged if there are problems."""
     at = next((i for i, c in enumerate(doc["claims"]) if c["id"] == cid), None)
-    if at is None:
+    if cid == NEW:  # a new claim takes the next number; numbers are never reused
+        at = len(doc["claims"])
+        claim = clean_claim({"id": next_id(doc)}, new)
+    elif at is None:
         return doc, [f"{cid} is not a claim"]
-    claim = clean_claim(doc["claims"][at], new)
+    else:
+        claim = clean_claim(doc["claims"][at], new)
     errors = []
     if not claim["claim"]:
         errors.append("The claim has no wording.")
+    if not any(p["role"] != "cited" for p in claim["passages"]):
+        errors.append("The claim needs at least one answering passage (context or another passage).")
     refs = [(p["book"], p["ref"]) for p in claim["passages"]]
     if len(set(refs)) != len(refs):
         errors.append("The same passage is listed twice.")
@@ -120,6 +139,41 @@ def apply_edit(doc, cid, new, tanakh, kjv):
         except Exception as slip:  # noqa: BLE001 - a field missing or of the wrong kind
             errors = [f"Something in the claim cannot be read ({slip!r})."]
     return (doc, errors) if errors else (changed, [])
+
+
+def next_id(doc):
+    return "C-%03d" % (max((int(c["id"][2:]) for c in doc["claims"]), default=0) + 1)
+
+
+def apply_lines(doc, lines):
+    """(the new document, problems), as apply_edit, for the whole list of lines."""
+    clean = []
+    for n, line in enumerate(lines if isinstance(lines, list) else [], 1):
+        ids = [str(i).strip().upper() for i in (line.get("claims") or []) if str(i).strip()]
+        clean.append({"id": "L-%02d" % n, "claims": ids})
+    changed = {**doc, "lines": clean}
+    errors = build.validate_lines(changed)
+    return (doc, errors) if errors else (changed, [])
+
+
+def download_for(claim):
+    """Download the chapters this claim uses that are not yet stored. A problem, or None."""
+    try:
+        tanakh, kjv = texts()
+        need_t, need_k = fetch_texts.needed({"claims": [claim]})
+    except SystemExit as stop:
+        return str(stop)
+    if all(str(ch) in tanakh.get(book, {}) for book, ch in need_t) and \
+            all(str(ch) in kjv.get(book, {}) for book, ch in need_k):
+        return None
+    try:
+        with BUSY:
+            fetch_texts.main({"claims": [claim]})
+    except SystemExit as stop:
+        return str(stop)
+    except Exception as slip:  # noqa: BLE001 - no connection, or no such chapter
+        return f"The verse text could not be downloaded ({slip})."
+    return None
 
 
 # ---------------------------------------------------------------- what the page shows
@@ -139,8 +193,8 @@ def verses(ref, chapters, pick):
     return [{"n": f"{c}:{v}" if many else str(v), **pick(c, v)} for c, v in found]
 
 
-def claim_view(doc, cid, tanakh, kjv):
-    claim = next(c for c in doc["claims"] if c["id"] == cid)
+def claim_texts(claim, tanakh, kjv):
+    """The words of a claim's passages and citations; None where there is no such verse."""
     passages = {}
     for p in claim["passages"]:
         book = tanakh.get(p["book"], {})
@@ -152,7 +206,12 @@ def claim_view(doc, cid, tanakh, kjv):
         m = build.CITE_RE.match(cite)
         chapters = kjv.get(m["book"], {}) if m else {}
         cited[cite] = verses(m["ref"], chapters, lambda c, v, ch=chapters: {"en": ch[str(c)][v - 1]}) if m else None
-    return {"claim": claim, "texts": passages, "cited": cited,
+    return {"texts": passages, "cited": cited}
+
+
+def claim_view(doc, cid, tanakh, kjv):
+    claim = next(c for c in doc["claims"] if c["id"] == cid)
+    return {"claim": claim, **claim_texts(claim, tanakh, kjv),
             "flagText": [build.FLAG_SHORT[f["kind"]] + ". " + build.flag_text(f) for f in claim.get("flags", [])],
             "lines": [line["id"] for line in doc.get("lines", []) if cid in line["claims"]],
             "note": read_notes().get(cid, "")}
@@ -161,6 +220,9 @@ def claim_view(doc, cid, tanakh, kjv):
 def meta():
     return {"topics": build.TOPICS, "roles": build.ROLE_GROUP,
             "patterns": {k: v[0] for k, v in build.PATTERNS.items() if k not in ("mismatch", "nocite")},
+            "flags": {k: {"label": build.FLAG_SHORT[k], "fields": sorted(v - {"kind"})}
+                      for k, v in build.FLAG_FIELDS.items()},
+            "ntBooks": [b for b in build.BOOK_ORDER if b in build.NT_BOOKS],
             "books": [b for b in build.BOOK_ORDER if b not in build.NT_BOOKS]}
 
 
@@ -173,20 +235,43 @@ def may_change(headers):
         (headers.get("Content-Type") or "").split(";")[0].strip() == "application/json"
 
 
-def run(script):
-    done = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True, timeout=900)
+def run(*command):
+    with BUSY:
+        done = subprocess.run([sys.executable, *command], cwd=ROOT, capture_output=True, text=True, timeout=1800)
     return {"ok": done.returncode == 0, "output": (done.stdout + done.stderr).strip()[-4000:]}
+
+
+def publish():
+    """The book, then the website (which copies the book), then the tests. Stops at the first that fails."""
+    output = []
+    for name, command in (("Book", ["tools/build_book.py"]), ("Website", ["build.py"]),
+                          ("Tests", ["-m", "unittest", "discover", "tests"])):
+        done = run(*command)
+        output.append(f"{name}: " + (done["output"].splitlines() or ["done"])[-1 if done["ok"] else 0])
+        if not done["ok"]:
+            return {"ok": False, "output": "\n".join(output[:-1] + [f"{name} FAILED:\n" + done["output"]])}
+    return {"ok": True, "output": "\n".join(output) + "\nReady to commit."}
+
+
+def site_file(path):
+    """A file of the rebuilt website for /site/..., or None. Never a file outside docs/."""
+    target = (SITE / path.lstrip("/")).resolve()
+    if target.is_dir():
+        target = target / "index.html"
+    if SITE.resolve() not in target.parents or not target.is_file() or target.suffix not in SITE_KINDS:
+        return None
+    return target
 
 
 class Review(BaseHTTPRequestHandler):
     server_version = "EmetReview"
 
-    def send(self, status, body, kind="application/json"):
+    def send(self, status, body, kind="application/json", csp=CSP):
         data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
-        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Type", kind + ("" if kind == "application/pdf" else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("Content-Security-Policy", csp)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -199,7 +284,18 @@ class Review(BaseHTTPRequestHandler):
             name, kind = FILES[path]
             self.send(200, (UI / name).read_bytes(), kind)
         elif path == "/api/claims":
-            self.send(200, {"claims": summary(read_doc()), "meta": meta()})
+            doc = read_doc()
+            self.send(200, {"claims": summary(doc), "meta": meta(), "lines": doc.get("lines", [])})
+        elif path == "/site" or path.startswith("/site/"):
+            found = site_file(path[5:])
+            if path == "/site" or (found and found.name == "index.html" and not path.endswith(("/", ".html"))):
+                self.send_response(302)  # so that the page's own links resolve
+                self.send_header("Location", path + "/")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            if not found:
+                return self.send(404, b"Not in the rebuilt website. Rebuild it first.", "text/plain")
+            self.send(200, found.read_bytes(), SITE_KINDS[found.suffix], SITE_CSP)
         elif claim and any(c["id"] == claim[1] for c in read_doc()["claims"]):
             self.send(200, claim_view(read_doc(), claim[1], *texts()))
         else:
@@ -215,24 +311,44 @@ class Review(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(size) or b"{}")
         except ValueError:
             return self.send(400, {"errors": ["The request could not be read."]})
-        claim = re.fullmatch(r"/api/claim/(C-\d{3})", self.path)
+        claim = re.fullmatch(r"/api/claim/(C-\d{3}|new)", self.path)
         if claim:
-            doc, errors = apply_edit(read_doc(), claim[1], body.get("claim") or {}, *texts())
+            before = read_doc()
+            doc, errors = apply_edit(before, claim[1], body.get("claim") or {}, *texts())
             if errors:
                 return self.send(400, {"errors": errors})
+            cid = claim[1] if claim[1] != NEW else doc["claims"][-1]["id"]
             write_doc(doc)
             notes = read_notes()
             note = str(body.get("note") or "").strip()
-            if note != notes.get(claim[1], ""):
-                notes = {k: v for k, v in {**notes, claim[1]: note}.items() if v}
+            if note != notes.get(cid, ""):
+                notes = {k: v for k, v in {**notes, cid: note}.items() if v}
                 write_notes(notes)
-            self.send(200, claim_view(doc, claim[1], *texts()))
+            self.send(200, claim_view(doc, cid, *texts()))
+        elif self.path == "/api/texts":  # the words of what is being typed, downloading them if need be
+            try:
+                draft = clean_claim({"id": "C-000"}, body.get("claim") or {})
+            except Exception:  # noqa: BLE001
+                return self.send(400, {"errors": ["The claim could not be read."]})
+            readable = {**draft,
+                        "passages": [p for p in draft["passages"] if build.REF_RE.match(p["ref"])
+                                     and p["book"] in build.BOOK_ORDER],
+                        "cited": [c for c in draft["cited"] if build.CITE_RE.match(c)
+                                  and build.cite_book(c) in build.BOOK_ORDER]}
+            problem = download_for(readable)
+            self.send(200, {**claim_texts(draft, *texts()), "problem": problem})
+        elif self.path == "/api/lines":
+            doc, errors = apply_lines(read_doc(), body.get("lines"))
+            if errors:
+                return self.send(400, {"errors": errors})
+            write_doc(doc)
+            self.send(200, {"lines": doc["lines"]})
         elif self.path == "/api/fetch":
             self.send(200, run("tools/fetch_texts.py"))
-        elif self.path == "/api/build":
+        elif self.path in ("/api/build", "/api/publish"):
             if CLAIMS != DEFAULT_CLAIMS:
                 return self.send(400, {"errors": ["Rebuilding works only on data/claims.json."]})
-            self.send(200, run("build.py"))
+            self.send(200, run("build.py") if self.path == "/api/build" else publish())
         else:
             self.send(404, {"errors": ["Not found."]})
 

@@ -153,6 +153,30 @@ class ReviewTool(unittest.TestCase):
         self.assertIn("no text", self.edit(lambda c: c["passages"].append(missing))[1][0])
         self.assertIn("topic", self.edit(lambda c: c.update(topic="nonsense"))[1][0])
 
+    def test_a_new_claim_takes_the_next_number(self):
+        claim = copy.deepcopy(DOC["claims"][0])
+        doc, errors = review.apply_edit(DOC, review.NEW, {**claim, "id": "C-001", "commentary": "x"}, TANAKH, KJV)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(doc["claims"]), len(DOC["claims"]) + 1)
+        self.assertEqual(doc["claims"][-1]["id"], review.next_id(DOC))
+        self.assertNotIn("commentary", doc["claims"][-1])
+        build.validate(doc, TANAKH, KJV)
+        only_cited = {**claim, "passages": [p for p in claim["passages"] if p["role"] == "cited"]}
+        self.assertIn("answering passage", review.apply_edit(DOC, review.NEW, only_cited, TANAKH, KJV)[1][0])
+
+    def test_lines_are_renumbered_and_checked(self):
+        ids = [c["id"] for c in DOC["claims"] if not c.get("retired")][:3]
+        doc, errors = review.apply_lines(DOC, [{"id": "L-09", "claims": ids, "name": "x"}, {"claims": ids[:2]}])
+        self.assertEqual(errors, [])
+        self.assertEqual(doc["lines"], [{"id": "L-01", "claims": ids}, {"id": "L-02", "claims": ids[:2]}])
+        self.assertIn("two claims", review.apply_lines(DOC, [{"claims": ids[:1]}])[1][0])
+        self.assertIn("not a claim", review.apply_lines(DOC, [{"claims": ["C-999", ids[0]]}])[1][0])
+
+    def test_the_site_preview_stays_inside_docs(self):
+        self.assertEqual(review.site_file("/style.css"), review.SITE / "style.css")
+        self.assertIsNone(review.site_file("/../data/claims.json"))
+        self.assertIsNone(review.site_file("/../build.py"))
+
     def test_free_text_cannot_be_added(self):
         doc, errors = self.edit(lambda c: c.update(commentary="an explanation"))
         self.assertEqual(errors, [])
