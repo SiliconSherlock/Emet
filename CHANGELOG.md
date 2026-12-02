@@ -4,6 +4,10 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Answers reworked for 21 claims on the Trinity and on God seen in human form (plural words
+  for God, 'us', 'one' in Deuteronomy 6:4, the Angel of the LORD, Genesis 18 and 19, Isaiah 48
+  and 63, Zechariah 2, Hosea 1, Proverbs 30), checked by blind grading. Three (C-078, C-092,
+  C-120) are still marked "Answer being reworked". 57 claims are now so marked.
 - Answers reworked for 36 claims on the most often cited prophecies (Psalms 2, 16, 22, 110
   and 118; Isaiah 7, 9, 40, 42 and 61; Jeremiah 31; Daniel 9; Micah 5; Zechariah 9, 11 and 12;
   Malachi 3; Genesis 12, 22 and 49; Exodus 12; Deuteronomy 18), checked by blind grading.
