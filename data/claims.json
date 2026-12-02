@@ -3,9 +3,21 @@
   "subtitle": "Evangelical claims, the verses they cite, and the TaNaKh passages listed in answer",
   "status_note": "UNVERIFIED DRAFT (2026-12-01). Listed from general knowledge of the passages usually cited on each side. Not yet checked against a rabbinic source, and not attributed to anyone.",
   "lines": [
-    { "id": "L-01", "claims": ["C-017", "C-102", "C-072"] },
-    { "id": "L-02", "claims": ["C-025", "C-026"] },
-    { "id": "L-03", "claims": ["C-018", "C-084", "C-085", "C-019"] }
+    { "id": "L-01", "claims": ["C-005", "C-053", "C-047", "C-048", "C-049", "C-050", "C-051", "C-052", "C-097", "C-020"] },
+    { "id": "L-02", "claims": ["C-017", "C-102", "C-072", "C-068", "C-021", "C-042"] },
+    { "id": "L-03", "claims": ["C-018", "C-101", "C-084", "C-085", "C-086", "C-127", "C-019", "C-099", "C-100"] },
+    { "id": "L-04", "claims": ["C-025", "C-026", "C-133", "C-027", "C-089"] },
+    { "id": "L-05", "claims": ["C-001", "C-061", "C-002", "C-073", "C-003", "C-004", "C-113"] },
+    { "id": "L-06", "claims": ["C-007", "C-054", "C-006", "C-055", "C-046"] },
+    { "id": "L-07", "claims": ["C-029", "C-028", "C-008", "C-030", "C-098"] },
+    { "id": "L-08", "claims": ["C-010", "C-059", "C-012", "C-013", "C-014", "C-038", "C-039", "C-022"] },
+    { "id": "L-09", "claims": ["C-076", "C-120", "C-023", "C-077", "C-024", "C-092", "C-118", "C-119", "C-074", "C-078"] },
+    { "id": "L-10", "claims": ["C-080", "C-091", "C-075", "C-081", "C-105", "C-083"] },
+    { "id": "L-11", "claims": ["C-015", "C-011", "C-109", "C-031", "C-111", "C-036"] },
+    { "id": "L-12", "claims": ["C-033", "C-135", "C-032"] },
+    { "id": "L-13", "claims": ["C-009", "C-112", "C-087", "C-122"] },
+    { "id": "L-14", "claims": ["C-058", "C-137", "C-056", "C-063", "C-123"] },
+    { "id": "L-15", "claims": ["C-114", "C-044", "C-045"] }
   ],
   "claims": [
     {

@@ -4,6 +4,11 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Lines rebuilt: 15 lines (L-01 to L-15), ordered by judgement. Line 1 is Isaiah 53; then
+  blood and atonement, sin, the Law, the birth, Psalm 22 and the passion psalms, the passion
+  week and the rising, a divine Messiah, the Trinity, God seen and the angel, the timetable,
+  the forerunner, the new covenant, the son of David, and Israel's unbelief. Old Lines 1 to 3
+  are now Lines 2 to 4.
 - Second attempt at the 18 claims still marked "Answer being reworked", checked by blind
   grading. 14 now have answers; four are still so marked (C-036, C-064, C-088, C-120), and
   C-036 and C-064 have no answering passage yet.
