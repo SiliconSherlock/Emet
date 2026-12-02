@@ -48,7 +48,7 @@ Add an object at the end of `claims`, with the next number:
 
 ```json
 {
-  "id": "C-240",
+  "id": "C-141",
   "claim": "Isaiah 7:14 foretells that the Messiah would be born of a virgin.",
   "topic": "birth",
   "cited": ["Matthew 1:22-23", "Isaiah 7:14"],
@@ -131,13 +131,13 @@ at the top of `data/claims.json`, one per row:
 
 ```json
 "lines": [
-  { "id": "L-01", "claims": ["C-006", "C-203", "C-076"] }
+  { "id": "L-01", "claims": ["C-005", "C-097", "C-048"] }
 ]
 ```
 
 | Rule | |
 |---|---|
-| `id` | `L-` and two digits, in rising order. `/l3` opens Line 3, so never renumber |
+| `id` | `L-` and two digits, in rising order. `/l3` opens Line 3; `tools/renumber.py` renumbers lines too |
 | `claims` | two or more claims in use, each once, in the order they tend to come |
 | ending | end a line where no next claim usually follows |
 
@@ -166,7 +166,20 @@ Numbers are addresses, so do not delete a claim. Add one line to it:
 ```
 
 It then leaves the lists, search, charts, counts and book. Its address shows a
-short notice, and its number is not used again. Remove the line to bring it back.
+short notice. Remove the line to bring it back.
+
+## Renumber
+
+To take retired claims out of the data and close the gaps in the numbering:
+
+```sh
+python3 tools/renumber.py --retired-to ../retired-claims.json --map-to ../renumber-map.json
+```
+
+Claims in use become C-001, C-002 ... in their present order; lines become
+L-01, L-02 ...; lines and review notes follow. The retired claims go to the
+file you name, with their old numbers. Every address changes, so add an entry
+to `CHANGELOG.md`, then rebuild the book and the site.
 
 ## Change the status notices
 

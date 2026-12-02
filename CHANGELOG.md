@@ -4,6 +4,13 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- **Claims renumbered.** The 132 retired claims were taken out of the data, and the 140 in
+  use renumbered C-001 to C-140 in their old order; lines renumbered L-01 to L-03. Every
+  address changed: old links and older copies of the book point to different claims.
+  New tool `tools/renumber.py` does this.
+- Isaiah 53 answers reworked for nine claims (now C-005, C-097, C-052, C-048, C-049, C-050,
+  C-051, C-053, C-043): passages whose own words bear on the claim, checked by blind grading.
+  One (C-051, burial "with the rich") is still marked "Answer being reworked".
 - The site and book name no person or organization, only the texts. Text sources are named by
   title alone.
 - Narrowed to arguments found in one set of published evangelical articles.

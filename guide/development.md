@@ -98,10 +98,9 @@ the book: check those by eye.
 
 - [ ] search by number, word and verse; topic and book filters
 - [ ] open claims in the reader; Back and Forward
-- [ ] a claim page with long passages (6) and one with several labels (216)
+- [ ] a claim page with long passages (5) and one with several labels (9)
 - [ ] Overview and Patterns: choose a bar and a number
-- [ ] Lines: `/l3`, and Before and After on a claim in a line (210)
-- [ ] a retired claim's address (97) shows its notice
+- [ ] Lines: `/l3`, and Before and After on a claim in a line (102)
 - [ ] the review page: open a claim, save a change on a copy (`--claims`)
 - [ ] phone width and dark mode
 - [ ] Chrome, Safari and Firefox

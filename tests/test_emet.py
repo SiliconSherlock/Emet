@@ -77,6 +77,24 @@ class Data(unittest.TestCase):
                 self.assertIn(right, stored["en"][verse - 1], f"{book} {chapter}:{verse}")
 
 
+class Renumber(unittest.TestCase):
+    def test_renumber_closes_gaps_and_follows_lines(self):
+        import renumber
+        doc = copy.deepcopy(DOC)
+        line_claims = {i for l in doc["lines"] for i in l["claims"]}
+        gone = next(c for c in doc["claims"] if c["id"] not in line_claims)
+        gone["retired"] = True
+        old_line = [next(c["claim"] for c in doc["claims"] if c["id"] == i) for i in doc["lines"][-1]["claims"]]
+        new, retired, ids = renumber.renumber(doc)
+        self.assertEqual([c["id"] for c in new["claims"]],
+                         [f"C-{n:03d}" for n in range(1, len(DOC["claims"]))])
+        self.assertEqual([r["id"] for r in retired], [gone["id"]])
+        self.assertEqual([l["id"] for l in new["lines"]], [f"L-{n:02d}" for n in range(1, len(new["lines"]) + 1)])
+        by_id = {c["id"]: c["claim"] for c in new["claims"]}
+        self.assertEqual([by_id[i] for i in new["lines"][-1]["claims"]], old_line)
+        build.validate(new, TANAKH, KJV)
+
+
 class Retired(unittest.TestCase):
     def test_retired_claims_are_left_out(self):
         doc = copy.deepcopy(DOC)

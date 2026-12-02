@@ -656,7 +656,7 @@ def retired_page(claim, in_panel):
     """What a retired claim's address shows, so that old links still lead somewhere."""
     top = ' target="_top"' if in_panel else ""
     body = f"""<h1>{esc(claim['id'])}</h1>
-<p>This claim is not in use. Its number will not be given to another claim.</p>
+<p>This claim is not in use.</p>
 <p><a class="btn" href="../"{top}>See all the claims</a></p>"""
     if in_panel:
         return panel(f"{claim['id']} · Emet", body, up="../")
@@ -664,7 +664,7 @@ def retired_page(claim, in_panel):
 
 
 def without_retired(doc):
-    """The document with only the claims in use. Retired ones stay in the data, and keep their numbers."""
+    """The document with only the claims in use. Retired ones stay in the data until the next renumbering."""
     return {**doc, "claims": [c for c in doc["claims"] if not c.get("retired")]}
 
 

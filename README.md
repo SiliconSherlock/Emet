@@ -13,14 +13,13 @@ The site is self-contained: every text it shows is stored in it, and it links
 to no other website, so nothing on it can break because another site changed.
 The build refuses any link to another site.
 
-There are 140 claims in use, numbered from C-001 to C-272, with 602 TaNaKh
+There are 140 claims in use, numbered from C-001 to C-140, with 607 TaNaKh
 passages. Every claim in use is an argument made in published evangelical
 writing that cites the TaNaKh. The site names no person or organization: it
 shows only the texts, the verses a claim cites and the verses listed in answer.
-26 claims are answered clearly by their verses alone. The other 114 carry the label
-"Answer being reworked" until their passages are improved; some have no answering
-passage yet. 132 more are kept in the data, marked `retired`, and left out of the
-site and book.
+34 claims are answered clearly by their verses alone or have been reworked. The
+other 106 carry the label "Answer being reworked" until their passages are improved;
+some have no answering passage yet.
 
 **In a debate:** type the number after the address (`/42`, `/042` and `/c-042`
 all work), or type it in any search box and press Enter.
@@ -62,6 +61,7 @@ build.py                    turns the data into the website (standard-library Py
 tools/fetch_texts.py        downloads verse text for newly added chapters
 tools/build_book.py         makes the book, book/Emet.pdf
 tools/review.py             a local page for verifying and correcting the content
+tools/renumber.py           removes retired claims and renumbers the rest
 tests/                      automatic tests
 guide/                      the technical guide
 docs/                       the generated website; GitHub Pages serves this folder

@@ -15,8 +15,10 @@
 `/042` and `/c-042` work as well as `/42`. `/C-042` with a capital C does not,
 because GitHub Pages addresses are case-sensitive; the search box takes either.
 
-A number that shows "This claim is not in use" belongs to a claim not now
-in use; numbers are never reused.
+A number that shows "This claim is not in use" belongs to a claim taken out
+of use. From time to time retired claims are removed and the rest renumbered
+from 1 without gaps (`tools/renumber.py`); `CHANGELOG.md` records each time,
+since old numbers then lead to different claims.
 
 On a wide screen a claim opens in a reader beside the list. On a phone it opens
 as its own page. `/` jumps to the search box and the up and down arrows step

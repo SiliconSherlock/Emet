@@ -36,6 +36,7 @@ dependencies are Python's standard library and, for the book, Chrome.
 | `tools/fetch_texts.py` | downloads verse text; the only code that uses the network | hand |
 | `tools/build_book.py` | lays out the book and prints it with Chrome | hand |
 | `tools/review.py`, `tools/review/` | a local page for verifying and correcting the content; not published | hand |
+| `tools/renumber.py` | removes retired claims and renumbers the rest from 1 | hand |
 | `tools/review_list.py` | writes a private checklist to `research/` | hand |
 | `tests/` | automatic tests | hand |
 | `book/Emet.pdf` | the book, kept in the repository | `build_book.py` |
