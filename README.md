@@ -13,12 +13,12 @@ The site is self-contained: every text it shows is stored in it, and it links
 to no other website, so nothing on it can break because another site changed.
 The build refuses any link to another site.
 
-There are 140 claims in use, numbered from C-001 to C-140, with 667 TaNaKh
+There are 140 claims in use, numbered from C-001 to C-140, with 749 TaNaKh
 passages. Every claim in use is an argument made in published evangelical
 writing that cites the TaNaKh. The site names no person or organization: it
 shows only the texts, the verses a claim cites and the verses listed in answer.
-83 claims are answered clearly by their verses alone or have been reworked. The
-other 57 carry the label "Answer being reworked" until their passages are improved;
+122 claims are answered clearly by their verses alone or have been reworked. The
+other 18 carry the label "Answer being reworked" until their passages are improved;
 some have no answering passage yet.
 
 **In a debate:** type the number after the address (`/42`, `/042` and `/c-042`

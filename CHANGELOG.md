@@ -4,6 +4,11 @@ What changed, newest first. Dates are year-month-day.
 
 ## 2026-12-02
 
+- Answers reworked for the other 49 claims marked "Answer being reworked" (sin and atonement,
+  types and pictures, Ezekiel 36 and 37, Isaiah 6, 11, 25, 29, 45 and 52, Job, Joel, Psalms 23,
+  45 and 89, and others), checked by blind grading. Ten are still so marked (C-036, C-064,
+  C-083, C-088, C-096, C-098, C-106, C-113, C-131, C-134); C-036 and C-064 have no answering
+  passage yet. 18 claims in all are now so marked.
 - Answers reworked for 21 claims on the Trinity and on God seen in human form (plural words
   for God, 'us', 'one' in Deuteronomy 6:4, the Angel of the LORD, Genesis 18 and 19, Isaiah 48
   and 63, Zechariah 2, Hosea 1, Proverbs 30), checked by blind grading. Three (C-078, C-092,
