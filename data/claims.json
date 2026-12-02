@@ -4055,7 +4055,7 @@
         },
         {
           "kind": "leftout",
-          "see": "Psalms 78:22-29"
+          "see": "Exodus 16:26-29"
         }
       ],
       "passages": [
@@ -4082,14 +4082,14 @@
         },
         {
           "book": "Exodus",
-          "ref": "16:32-35",
+          "ref": "16:26-29",
           "role": "context",
           "verified": false,
           "source": null
         },
         {
-          "book": "Psalms",
-          "ref": "78:22-29",
+          "book": "Exodus",
+          "ref": "16:32-35",
           "role": "context",
           "verified": false,
           "source": null
